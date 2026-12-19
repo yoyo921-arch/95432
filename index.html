@@ -1,0 +1,9 @@
+import bcrypt from "bcrypt";
+
+export async function correctPassword(
+  plainPassword: string,
+  hashedPassword: string
+): Promise<boolean> {
+  if (!plainPassword || !hashedPassword) return false;
+  return bcrypt.compare(plainPassword, hashedPassword);
+}
